@@ -266,7 +266,7 @@ async def complete_deal(deal_id, interaction, tx_id):
     # Save the updated user data
     with open(user_file, 'w') as f:
         json.dump(user_data, f, indent=4)
-        
+
     os.makedirs('Database/Transcripts', exist_ok=True)
     transcript_file_path = f'Database/Transcripts/{deal_id}.html'
 
