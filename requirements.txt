@@ -1,0 +1,8 @@
+discord.py
+qrcode
+psutil
+chat-exporter
+configparser
+requests
+Pillow
+rich
