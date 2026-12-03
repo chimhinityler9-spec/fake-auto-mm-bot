@@ -17,7 +17,7 @@ loading_url = config['EmbedSettings']['loading_url']
 ltc_image = config['EmbedSettings']['ltc_image']
 tick_image = config['EmbedSettings']['tick_image']
 
-TATUM_APIKEY = config['APIKeys']['TATUM_APIKEY']
+TATUM_APIKEY = os.environ.get("TATUM_APIKEY") or config['APIKeys']['TATUM_APIKEY']
 
 mm_log_channel_id = int(config['ChannelSettings']['mm_log_channel_id'])
 category_id = int(config['ChannelSettings']['category_id'])
@@ -266,7 +266,8 @@ async def complete_deal(deal_id, interaction, tx_id):
     # Save the updated user data
     with open(user_file, 'w') as f:
         json.dump(user_data, f, indent=4)
-
+        
+    os.makedirs('Database/Transcripts', exist_ok=True)
     transcript_file_path = f'Database/Transcripts/{deal_id}.html'
 
     # Export chat from the channel and save it as an HTML file
