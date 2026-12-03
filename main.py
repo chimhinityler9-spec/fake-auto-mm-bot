@@ -1333,4 +1333,4 @@ async def statistics(interaction: discord.Interaction):
 
 
     
-bot.run(config['Token']['TOKEN'], reconnect=True)
+bot.run(os.environ.get("TOKEN") or config['Token']['TOKEN'], reconnect=True)
